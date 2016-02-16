@@ -8,11 +8,13 @@ ShapeChange can read UML models from [Sparx Enterprise Architect](http://www.spa
 That directory also contains an eaapi.jar, which provides a Java interface to the EA API. The EA API and also the interface from the eaapi.jar can change (though that is relatively rare). Consequently, a ShapeChange release is developed with a particular version of the EA API. The pom.xml specifies this dependency.
 
 For example, the following dependency tells us that ShapeChange depends on the API from EA version 12.0, build 1214:
+```
   <dependency>
     <groupId>org.sparx</groupId>
     <artifactId>eaapi</artifactId>
     <version>12.0.1214</version>
   </dependency>
+```
 
 A ShapeChange release contains a particular version of the eaapi.jar file. For developing ShapeChange, however, the .jar must be installed in the local maven repository because it is not available in a public repository.
 
