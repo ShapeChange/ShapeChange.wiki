@@ -4,6 +4,6 @@ The detailed documentation - especially for users - is available at http://shape
 
 This wiki provides the following additional information:
 
-* [Developer information]
+* [Developer documentation](../Developer-Documentation)
 
 
