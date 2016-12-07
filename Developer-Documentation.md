@@ -29,9 +29,9 @@ NOTE: the "-Dversion" parameter must have the same value as the "version" elemen
 To incorporate ShapeChange in eclipse to get coding, you can follow these steps:
 
 * Clone the repository
-* Install a 32bit 1.6 JDK and set is as the default via the eclipse preferences.
+* Install a 32bit Java 8 JDK and set it as the default via the eclipse preferences.
   * A 32bit JDK is required to access EA repositories via the EA API.
-  * JDK 1.6 is required because ShapeChange currently supports Java 1.6 installations
+  * A Java 8 JDK is required for development because at least one ShapeChange target depends on Java 8, and thus the execution of the Unit Tests for this target depends on Java 8 as well. 
 * In eclipse, open a Java perspective and right-click into the package browser. Then click "Import ...". 
 * In the following "Import" dialog, choose "Existing Maven Projects" and click "Next>".
 * In the following "Import Maven Projects" dialog, select the local directory into which you have cloned the ShapeChange repository as "Root Directory". The pom.xml should be listed in the "Projects" field and automatically be selected - if not, select it manually. Click "Finish".
