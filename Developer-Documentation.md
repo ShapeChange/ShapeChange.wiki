@@ -5,6 +5,7 @@ This page provides information for ShapeChange developers.
 * [Installation of the Enterprise Architect JAR](https://github.com/ShapeChange/ShapeChange/wiki/Developer-Documentation#installation-of-the-enterprise-architect-jar)
 * [Integrating ShapeChange in Eclipse](https://github.com/ShapeChange/ShapeChange/wiki/Developer-Documentation#integrating-shapechange-in-eclipse)
 * [Unit Tests](https://github.com/ShapeChange/ShapeChange/wiki/Developer-Documentation#unit-tests)
+* [Technical Documentation How-To](https://github.com/ShapeChange/ShapeChange/wiki/Developer-Documentation#technical-documentation-how-to)
 
 # Installation of the Enterprise Architect JAR
 
@@ -67,3 +68,51 @@ NOTES:
   * ShapeChange will also create a ShapeChange configuration that uses only SCXML based models. The new configuration is created beside the original configuration, with name suffix '_runWithSCXML'.
 * If the original model or original configuration changed, the SCXML based file(s) will NOT automatically be updated. The developer has to do that (by running the unit test with system variable `updateOrCreateScxmlResources=true`). The developer must commit the new/updated files together with his other changes. Also, in case that the name of the original model or configuration changes, the developer needs to ensure that the names of the corresponding SCXML based resources are also changed, or that he/she removes these resources and then has them generated anew by another run of the unit test (with system variable `updateOrCreateScxmlResources=true`).
 * Using SCXML to execute unit tests provides better performance, because it avoids time-consuming loading from the original model file. This is especially true for all models stored in an EA repository. It would also allow execution of unit tests without having enterprise architect installed, and using 64bit Java. These unit tests could thus also be used in continuous integration (e.g. having SCXML-tagged unit tests performed upon each push to the ShapeChange repository).
+
+
+# Technical Documentation How-To
+
+This section provides guidance as well as tips and tricks for maintaining the technical documentation of ShapeChange, which is located in folder `src/docs`. The technical documentation is written in AsciiDoc, and converted to HTML using Asciidoctor (the Asciidoctor Maven Plugin, to be precise).
+
+NOTE: The Asciidoctor homepage provides a [documentation of the AsciiDoc language](https://docs.asciidoctor.org/asciidoc/latest/).
+
+## Creating a new page
+
+Since we do not have template files for the technical documentation (e.g. for a new transformation or target) yet, copy one of the existing pages, remove unwanted content in that copy, and start writing your own page. Do not forget to link it correctly from index.adoc.
+
+## Reviewing page updates
+
+In order to have a better visual representation of the pages you are writing in AsciiDoc, you can use one of the following approaches (there are certainly more ways how you could go about it):
+
+* The eclipse IDE comes with a decent editor for adoc files, which offers an `AsciiDoc Source` view for editing your page, and a `Preview` for quickly reviewing the content of the page. The `Outline` view of eclipse provides a useful representation of the page structure, based upon the sections of the page, which you can use to navigate within the page.
+* [AsciiDocFX](https://asciidocfx.com/) is a nice editor for AsciiDoc files, which provides a split screen to edit the AsciiDoc source and view the resulting page in parallel.
+* You can invoke the Asciidoctor Maven Plugin to produce the HTML pages from the adoc files. Simply run the maven goal `asciidoctor:process-asciidoc` in the ShapeChange project. The plugin also has an `asciidoctor:auto-refresh` goal, which may come in handy. For more information, visit the [documentation of the Asciidoctor Maven Plugin](https://docs.asciidoctor.org/maven-tools/latest/plugin/introduction/).
+
+## Creating section identifiers
+
+When creating section identifiers, i.e. the `[[some_identifier]]` which can be set in AsciiDoc before a section heading, to be used in cross-references, you can use the section name as identifier, replacing spaces with an underscore.
+ 
+
+## Creating cross-references
+
+References to other sections within the documentation, either within the same page, or to another page, require the `xref` statement in asciidoc. It is a good practice to include the relative path to the page in which the reference target resides. Here are some examples (more can be found within the actual documentation, simply search there for `xref:`):
+
+* Reference to another page: `xref:get started/Get_Started.adoc[Getting started]`
+* Reference to a section within a page: `xref:./Flattener.adoc#rule-trf-cls-flatten-inheritance[rule-trf-cls-flatten-inheritance]`
+  * Notice the fragment identifier in the xref-statement. The value is the section identifier assigned to the section that documents rule-trf-cls-flatten-inheritance in the Flattener documentation page.
+
+## Including images
+
+Images are stored within folder `src/docs/asciidoc/images`. An image can for example be included using the following AsciiDoc statement: 
+
+`image::../images/sqlddl-relationship-mapping-with-and-without-associative-tables-enabled1.png[image]`
+
+As we can see, the relative path to the images folder must be added to the image path.
+
+
+## Generating and Updating GitHub Pages
+
+When a ShapeChange snapshot or release is created, the current documentation will be converted to HTML and added to the release ZIP file (folder `documentation`). That way, a local copy of the documentation that is applicable for a release will be available to the ShapeChange user.
+
+When a release is created, the documentation will be converted to HTML as part of the preparation step, i.e. after transformation but before committing, to ensure that the version number used for the conversion and the following upload to gh-pages is the release version. Speaking of upload to gh-pages: the documentation will be uploaded to a separate folder, whose name is the release version. In addition, the redirect file (index.html at root level of the gh-pages branch) will be updated as well, so that the redirect points to the new release version.
+
