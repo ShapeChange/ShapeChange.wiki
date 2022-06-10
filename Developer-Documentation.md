@@ -4,6 +4,7 @@ This page provides information for ShapeChange developers.
 
 * [Installation of the Enterprise Architect JAR](https://github.com/ShapeChange/ShapeChange/wiki/Developer-Documentation#installation-of-the-enterprise-architect-jar)
 * [Integrating ShapeChange in Eclipse](https://github.com/ShapeChange/ShapeChange/wiki/Developer-Documentation#integrating-shapechange-in-eclipse)
+* [Branching Strategy](https://github.com/ShapeChange/ShapeChange/wiki/Developer-Documentation#branching-strategy)
 * [Unit Tests](https://github.com/ShapeChange/ShapeChange/wiki/Developer-Documentation#unit-tests)
 * [Technical Documentation How-To](https://github.com/ShapeChange/ShapeChange/wiki/Developer-Documentation#technical-documentation-how-to)
 
