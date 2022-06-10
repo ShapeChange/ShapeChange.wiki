@@ -43,6 +43,12 @@ To incorporate ShapeChange in eclipse to get coding, you can follow these steps:
 
 Eclipse then imports and builds the project, automatically importing the dependencies and creating the build path.
 
+# Branching Strategy
+
+* `master` represents the current public release branch. Only hotfixes should be applied here. 
+* `next` represents the next public release branch. All feature updates and enhancements for the next version of ShapeChange shall be pushed to this branch. The branch is merged into the `master` branch right before a new release (the release manager is responsible to sure that all unit tests have passed before merging).
+* Additional feature branches can be created from the `next` branch, to separate the development of new features. When a new feature has been implemented, the feature branch shall be merged into the `next` branch.
+
 # Unit Tests
 
 Definition and execution of unit tests for ShapeChange is somewhat special, because ShapeChange is not an API but a tool for processing application schemas defined in UML models.
