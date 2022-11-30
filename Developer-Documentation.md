@@ -47,7 +47,8 @@ Eclipse then imports and builds the project, automatically importing the depende
 # Branching Strategy
 
 * `master` represents the current public release branch. Only hotfixes should be applied here. 
-* `next` represents the next public release branch. All feature updates and enhancements for the next version of ShapeChange shall be pushed to this branch. The branch is merged into the `master` branch right before a new release (the release manager is responsible to sure that all unit tests have passed before merging).
+* `next` is the main development branch. It contains the content that will be publisched with the next public release. All feature updates and enhancements for the next version of ShapeChange shall be pushed to this branch. The branch is merged into the `master` branch right before a new release (the release manager is responsible to ensure that all unit tests have passed before merging).
+  * NOTE: The `next` branch is also defined in the repository settings as the _default branch_, which is the "base" branch in the repository, against which all pull requests and code commits are automatically made. That is in line with the intent, that the `next` branch is the main development branch. One example where this makes a difference is the behavior of dependabot alerts, where notifications about outdated or insecure dependencies, as well as pull requests with upgrades of these dependencies, are made for the `next` branch.
 * Additional feature branches can be created from the `next` branch, to separate the development of new features. When a new feature has been implemented, the feature branch shall be merged into the `next` branch.
 
 # Unit Tests
