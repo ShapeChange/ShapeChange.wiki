@@ -10,10 +10,10 @@ This page provides information for ShapeChange developers.
 
 # Installation of the Enterprise Architect JAR
 
-ShapeChange can read UML models from [Sparx Enterprise Architect](http://www.sparxsystems.com) (EA) repositories. In order to do so, EA must be installed on the computer that executes ShapeChange. Note that EA is a 32bit Windows application. Each EA installation comes with an SSJavaCOM.dll, which must be installed correctly (for further details, see http://shapechange.net/get-started/) in order for ShapeChange to access EA repositories. The file is contained in the directory "{Sparx Systems EA installation folder}/Java API". 
+ShapeChange can read UML models from [Sparx Enterprise Architect](http://www.sparxsystems.com) (EA) repositories. In order to do so, EA must be installed on the computer that executes ShapeChange. Note that EA is a 32bit Windows application. Each EA installation comes with an SSJavaCOM.dll, which must be installed correctly (for further details, see [the getting-started section of the technical documentation for ShapeChange](https://shapechange.github.io/ShapeChange/4.0.0/get%20started/Get_Started.html)) in order for ShapeChange to access EA repositories. The file is contained in the directory "{Sparx Systems EA installation folder}/Java API". 
 That directory also contains an eaapi.jar, which provides a Java interface to the EA API. The EA API and also the interface from the eaapi.jar can change (though that is relatively rare). Consequently, a ShapeChange release is developed with a particular version of the EA API. The pom.xml specifies this dependency.
 
-For example, the following dependency tells us that ShapeChange depends on the API from EA version 12.0, build 1214:
+For example, the following dependency tells us that ShapeChange depends on the API from EA version 12.0, build 1214 (the current dependency is defined in the [pom.xml of the shapechange-ea module](https://github.com/ShapeChange/ShapeChange/blob/next/pom.xml)):
 ```
   <dependency>
     <groupId>org.sparx</groupId>
@@ -35,9 +35,7 @@ NOTE: the "-Dversion" parameter must have the same value as the "version" elemen
 To incorporate ShapeChange in eclipse to get coding, you can follow these steps:
 
 * Clone the repository
-* Install a 32bit Java 8 JDK and set it as the default via the eclipse preferences.
-  * A 32bit JDK is required to access EA repositories via the EA API.
-  * A Java 8 JDK is required for development because at least one ShapeChange target depends on Java 8, and thus the execution of the Unit Tests for this target depends on Java 8 as well. 
+* Install a 32bit Java 21 JDK and set it as the default via the eclipse preferences. A 32bit JDK is required to access EA repositories via the EA API.
 * In eclipse, open a Java perspective and right-click into the package browser. Then click "Import ...". 
 * In the following "Import" dialog, choose "Existing Maven Projects" and click "Next>".
 * In the following "Import Maven Projects" dialog, select the local directory into which you have cloned the ShapeChange repository as "Root Directory". The pom.xml should be listed in the "Projects" field and automatically be selected - if not, select it manually. Click "Finish".
@@ -47,9 +45,9 @@ Eclipse then imports and builds the project, automatically importing the depende
 # Branching Strategy
 
 * `master` represents the current public release branch. Only hotfixes should be applied here. 
-* `next` is the main development branch. It contains the content that will be publisched with the next public release. All feature updates and enhancements for the next version of ShapeChange shall be pushed to this branch. The branch is merged into the `master` branch right before a new release (the release manager is responsible to ensure that all unit tests have passed before merging).
+* `next` is the main development branch. It contains the content that will be published with the next public release. All feature updates and enhancements for the next version of ShapeChange shall be pushed to this branch. The branch is merged into the `master` branch right before a new release (the release manager is responsible to ensure that all unit tests have passed before merging).
   * NOTE: The `next` branch is also defined in the repository settings as the _default branch_, which is the "base" branch in the repository, against which all pull requests and code commits are automatically made. That is in line with the intent, that the `next` branch is the main development branch. One example where this makes a difference is the behavior of dependabot alerts, where notifications about outdated or insecure dependencies, as well as pull requests with upgrades of these dependencies, are made for the `next` branch.
-* Additional feature branches can be created from the `next` branch, to separate the development of new features. When a new feature has been implemented, the feature branch shall be merged into the `next` branch.
+* Additional feature branches can be created from the `next` branch, to separate the development of new features. When a new feature has been implemented, the feature branch shall be merged into the `next` branch. The feature branch should then be removed.
 
 # Unit Tests
 
@@ -76,6 +74,17 @@ NOTES:
   * ShapeChange will also create a ShapeChange configuration that uses only SCXML based models. The new configuration is created beside the original configuration, with name suffix '_runWithSCXML'.
 * If the original model or original configuration changed, the SCXML based file(s) will NOT automatically be updated. The developer has to do that (by running the unit test with system variable `updateOrCreateScxmlResources=true`). The developer must commit the new/updated files together with his other changes. Also, in case that the name of the original model or configuration changes, the developer needs to ensure that the names of the corresponding SCXML based resources are also changed, or that he/she removes these resources and then has them generated anew by another run of the unit test (with system variable `updateOrCreateScxmlResources=true`).
 * Using SCXML to execute unit tests provides better performance, because it avoids time-consuming loading from the original model file. This is especially true for all models stored in an EA repository. It would also allow execution of unit tests without having enterprise architect installed, and using 64bit Java. These unit tests could thus also be used in continuous integration (e.g. having SCXML-tagged unit tests performed upon each push to the ShapeChange repository).
+
+# Line-ending policy
+
+ShapeChange has a line-ending policy defined for the files contained in the git repository, via the [.gitattributes](https://github.com/ShapeChange/ShapeChange/blob/next/.gitattributes) file. The effective git configuration for a local clone of the git repository should adhere to this policy. To avoid any potential conflict, the git config variable `core.autocrlf` should be set to `false`. If this variable is set to `true` on your machine, either globally or locally for the clone of the git repository, then set it to `false` locally by invoking the following commands (in your local clone of the git repository):
+
+```
+git config --local core.autocrlf false
+git config --local core.safecrlf warn
+```
+
+Using `--local` avoids changing behavior for other repositories on the same machine. Because `.gitattributes` sets explicit `eol=` values, this step is mostly belt-and-suspenders for the git repository, but it keeps behavior predictable.
 
 
 # Technical Documentation How-To
