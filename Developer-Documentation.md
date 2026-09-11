@@ -13,7 +13,7 @@ This page provides information for ShapeChange developers.
 ShapeChange can read UML models from [Sparx Enterprise Architect](http://www.sparxsystems.com) (EA) repositories. In order to do so, EA must be installed on the computer that executes ShapeChange. Note that EA is a 32bit Windows application. Each EA installation comes with an SSJavaCOM.dll, which must be installed correctly (for further details, see [the getting-started section of the technical documentation for ShapeChange](https://shapechange.github.io/ShapeChange/4.0.0/get%20started/Get_Started.html)) in order for ShapeChange to access EA repositories. The file is contained in the directory "{Sparx Systems EA installation folder}/Java API". 
 That directory also contains an eaapi.jar, which provides a Java interface to the EA API. The EA API and also the interface from the eaapi.jar can change (though that is relatively rare). Consequently, a ShapeChange release is developed with a particular version of the EA API. The pom.xml specifies this dependency.
 
-For example, the following dependency tells us that ShapeChange depends on the API from EA version 12.0, build 1214 (the current dependency is defined in the [pom.xml of the shapechange-ea module](https://github.com/ShapeChange/ShapeChange/blob/next/pom.xml)):
+For example, the following dependency tells us that ShapeChange depends on the API from EA version 12.0, build 1214 (the current dependency is defined in the [pom.xml of the shapechange-ea module](https://github.com/ShapeChange/ShapeChange/blob/next/shapechange-ea/pom.xml)):
 ```
   <dependency>
     <groupId>org.sparx</groupId>
